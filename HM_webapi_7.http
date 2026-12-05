@@ -1,0 +1,41 @@
+@HM_webapi_7_HostAddress = http://localhost:5146
+
+GET {{HM_webapi_7_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+###
+POST {{HM_webapi_7_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "password": "123456"
+}
+
+###
+POST {{HM_webapi_7_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "password": "123456"
+}
+
+###
+@token = put_token_here
+
+###
+POST {{HM_webapi_7_HostAddress}}/api/user/fill-profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fullName": "Іваненко Іван Іванович",
+  "birthDate": "2002-05-14"
+}
+
+###
+DELETE {{HM_webapi_7_HostAddress}}/api/user/delete-user/put_user_id_here
+Authorization: Bearer {{token}}
